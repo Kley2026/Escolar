@@ -26,7 +26,7 @@ import pandas as pd
 #import customtkinter as ctk
 import sqlite3
 import subprocess
-import tkinter as tk
+#import tkinter as tk
 import hashlib
 import os
 import re
