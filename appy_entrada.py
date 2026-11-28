@@ -30,6 +30,7 @@ import tkinter as tk
 import hashlib
 import os
 import re
+import time
 from CTkMessagebox import CTkMessagebox
 from yaml.loader import SafeLoader
 from tkinter import messagebox, ttk
@@ -80,9 +81,8 @@ def login():
                 st.warning('Gentileza, preencher todos os campos!')
             if usuario in users and users[usuario] == senha:                
                 st.session_state['autenticada'] = True
-                st.session_state['usuaria_logada'] = usuario
-                st.rerun()   
-                st.success(f'Login realizado com sucesso, {usuario}.')     
+                st.session_state['usuaria_logada'] = usuario  
+                st.rerun()     
             else:                
                 st.error('Usuária(o) ou senha inválidos')
                                 
@@ -92,8 +92,8 @@ if menu == 'Cadastro':
     novo_usuario = st.text_input('Nova(o) usuária(o)').strip()
     nova_senha = st.text_input('Nova senha', type='password',placeholder='A senha deve ter no mínimo: 06 (seis) caracteres, 01 (uma) letra maiúscula e, 01 (um) número.').strip()
     confirma_senha = st.text_input('Confirme a senha', type='password').strip()
-    #arquivo_controle = '.janela_exibida'
 
+    #arquivo_controle = '.janela_exibida'
     # janela = ctk.CTk()
     # cor_fundo = "#242424"
     # janela.title('AVISO')
@@ -110,9 +110,8 @@ if menu == 'Cadastro':
 
 # streamlit run appy_entrada.py
 
-    if st.button('Cadastrar', use_container_width=True):
+    if st.button('Cadastrar', use_container_width=False):
         #senha_hash = gerar_hash_senha(senha)
-        #count_nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
         if os.path.exists(arquivo_estudantes):
             with open(arquivo_estudantes, 'r', encoding='utf-8') as f:
                 for linha in f:
@@ -125,8 +124,8 @@ if menu == 'Cadastro':
                     st.warning('A senha deve ter - ao menos - 06 (seis) caracteres!')
                 if not any(nova_senha.islower() for nova_senha in nova_senha):
                     st.warning('A senha deve ter - ao menos - 01 (uma) letra maiúscula!')
-                # if count_nums.count < 1:
-                #     st.warning('A senha deve ter - ao menos - 01 (um) número!')
+                if not re.search(r"\d", nova_senha):
+                    st.warning('A senha deve ter - ao menos - 01 (um) número!')
                 elif nova_senha != confirma_senha:
                     st.warning('As senhas não coincidem!')
                 else:
@@ -153,8 +152,25 @@ if st.session_state['autenticada']:
                 )   
     container_login.empty()
     pg = st.navigation([pagina_estudante])
+
+    st.markdown(
+        """
+    <style>
+    div[data-testid="stToast"] {
+        background-color: #123322;
+        color: turquoise;
+    }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
+
+    st.toast('Login realizado com sucessso!')
+    st.write('# Bem-vinda(o) ao seu espaço de filosofia')
+    df = pd.read_excel('NOTAS.xls')
+    st.dataframe(df)
     #st.markdown('<br>' * 10, unsafe_allow_html=True)
-    col1, col2, col3 = st.columns([4, 2, 8])
+    col1, col2, col3 = st.columns([4, 2, 4])
     with col2:
         st.button('Sair', on_click=logout, use_container_width=True)
 else:    
