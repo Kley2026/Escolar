@@ -19,7 +19,7 @@
     #Criar fundo com auxilio de IA.
 
 import streamlit as st
-import streamlit_authenticator as sa
+#import streamlit_authenticator as sa
 import secrets
 import yaml
 import pandas as pd
