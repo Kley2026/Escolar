@@ -23,15 +23,14 @@ import streamlit as st
 import secrets
 #import yaml
 import pandas as pd
-#import customtkinter as ctk
+import customtkinter as ctk
 import sqlite3
 import subprocess
 #import tkinter as tk
 import hashlib
 import os
 import re
-import time
-#from CTkMessagebox import CTkMessagebox
+#import time
 #from yaml.loader import SafeLoader
 #from tkinter import messagebox, ttk
 #from flask import Flask, render_template, request, redirect
@@ -84,7 +83,8 @@ def login():
                 st.session_state['usuaria_logada'] = usuario  
                 st.rerun()     
             else:                
-                st.error('Usuária(o) ou senha inválidos')                     
+                st.error('Usuária(o) ou senha inválidos')
+                                
 # def cadastro():          
 if menu == 'Cadastro':
     st.subheader('CRIAR NOVA CONTA')
