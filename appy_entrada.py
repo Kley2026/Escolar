@@ -21,7 +21,7 @@
 import streamlit as st
 #import streamlit_authenticator as sa
 import secrets
-import yaml
+#import yaml
 import pandas as pd
 import customtkinter as ctk
 import sqlite3
