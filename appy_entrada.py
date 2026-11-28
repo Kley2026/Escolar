@@ -84,8 +84,7 @@ def login():
                 st.session_state['usuaria_logada'] = usuario  
                 st.rerun()     
             else:                
-                st.error('Usuária(o) ou senha inválidos')
-                                
+                st.error('Usuária(o) ou senha inválidos')                     
 # def cadastro():          
 if menu == 'Cadastro':
     st.subheader('CRIAR NOVA CONTA')
